@@ -9,7 +9,11 @@ export default function Meals() {
     data: loadedMeals,
     isLoading,
     error,
-  } = useHttp("/meals", requestConfig, []);
+  } = useHttp(
+    "https://react-simple-food-order.onrender.com/meals",
+    requestConfig,
+    []
+  );
 
   if (isLoading) {
     return <p className="center">بارگذاری غذاها...</p>;
