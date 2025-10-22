@@ -19,7 +19,7 @@ export default function Checkout() {
   const userProgressCtx = useContext(UserProgressContext);
 
   const { data, error, sendRequest, clearData } = useHttp(
-    "https://react-simple-food-order.onrender.com/orders",
+    "/orders",
     requestConfig,
     []
   );
