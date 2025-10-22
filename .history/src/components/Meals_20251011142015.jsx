@@ -1,0 +1,22 @@
+import { useEffect, useState } from "react";
+
+export default function Meals() {
+  const [loadedMeals, setLoadedMeals] = useState([]);
+  useEffect(() => {
+    async function fetchMeals() {
+      try {
+        const respone = await fetch("http://localhost:5000/meals");
+
+        if (!respone.ok) {
+          throw new Error("somthing went wrong fetching meals data...");
+        }
+        const meals = await respone.json();
+        setMealsData(meals);
+      } catch (error) {}
+    }
+
+    fetchMeals();
+  }, []);
+
+  return <ul id="meals">{loadedMeals}</ul>;
+}

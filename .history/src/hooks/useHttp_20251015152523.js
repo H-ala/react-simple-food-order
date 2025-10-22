@@ -1,0 +1,26 @@
+import { useState } from "react";
+
+async function sendHttpRequest(url, config) {
+  const response = await fetch(url, config);
+
+  const resData = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      resData.message || "Sth went wrong, failed to send request."
+    );
+  }
+
+  return resData;
+}
+
+export default function useHttp(url, config) {
+  const [error, setError] = useState();
+  const [fetching, setIsFetching] = useState();
+  const [data, setData] = useState();
+  async function sendRequest() {
+    try {
+      const resData = sendHttpRequest(url, config);
+    } catch (error) {}
+  }
+}
